@@ -3,6 +3,7 @@ import { Footer } from "@/components/footer"
 import { ProductGrid } from "@/components/product-grid"
 import { ProductFilters } from "@/components/product-filters"
 import { products } from "@/lib/products"
+import { Suspense } from "react"
 
 export default function ShopPage({
   searchParams,
@@ -50,7 +51,9 @@ export default function ShopPage({
         <div className="container mx-auto px-4 py-6 sm:py-8">
           <div className="flex flex-col lg:flex-row gap-6 sm:gap-8">
             <aside className="lg:w-64 flex-shrink-0">
-              <ProductFilters />
+              <Suspense fallback={<div className="text-sm text-muted-foreground">Loading filters...</div>}>
+                <ProductFilters />
+              </Suspense>
             </aside>
 
             <div className="flex-1">
